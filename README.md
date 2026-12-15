@@ -44,7 +44,7 @@ For local comparison, clear the Astra checkbox before starting. Without credenti
 ### Windows setup and updates / Windowsでの導入と更新
 
 1. Use Node.js 22 or newer and a recent Chrome. The launcher can install a verified, app-local copy of Node.js with your consent. / Node.js 22以上と新しいChromeを推奨します。Node.jsがない場合は起動時に確認が表示され、同意するとアプリ専用のものを導入します。
-2. **Setup.cmd** checks the package. Running **start_app.bat** twice reopens the same installation without replacing its server. / **Setup.cmd** でファイルを検査できます。同じフォルダーから **start_app.bat** をもう一度起動すると、既存サーバーで画面を開き直します。
+2. Open **start_app.bat** once. It starts the local server and opens Voice Lens in your browser. **Setup.cmd** is an optional file check. / **start_app.bat** を1回開くと、ローカルサーバーが起動し、ブラウザーに声紋照合画面が表示されます。ファイル検査用の **Setup.cmd** は任意です。
 3. Stop the server with Ctrl+C before updating. Place the new release contents directly under `update/` with `manifest.json` at the top. Run **Update.cmd** and review the prompts. / 更新前にCtrl+Cで終了します。新しい配布版の `manifest.json` が `update/` 直下に来るよう中身を展開します。**Update.cmd** を実行し、Node.jsとアプリの更新内容を確認します。
 4. The updater checks the local package and backs up the prior version. Obtain the new app ZIP yourself from the official release. / 更新処理は手元のファイルを検査し、旧版を退避します。新しいアプリのZIPは公式の配布先から取得してください。
 
