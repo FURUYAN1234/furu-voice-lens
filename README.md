@@ -9,11 +9,12 @@
 [![Windows ZIP / アプリを入手](docs/img/app.svg)](https://github.com/FURUYAN1234/furu-voice-lens/releases/download/v1.0.0/VoiceLens-Windows.zip)
 [![Live demo / Webデモで試す](docs/img/demo.svg)](https://furuyan1234.github.io/furu-voice-lens/)
 [![Read on note / noteで読む](docs/img/note.svg)](https://note.com/happy_duck780/n/n500688eb2cb5)
-[![YouTube / 全機能動画を見る](docs/img/video.svg)](https://www.youtube.com/watch?v=Z3VLGdm0nF0)
 [![User guide PDF / アプリ操作マニュアル](docs/img/guide.svg)](https://furuyan1234.github.io/furu-voice-lens/VoiceLens-Guide.pdf)
 [![Web API setup PDF / Web版 API設定マニュアル](docs/img/web-api.svg)](https://furuyan1234.github.io/furu-voice-lens/VoiceLens-Web-API.pdf)
 [![Windows API setup PDF / Windows版 API設定マニュアル](docs/img/windows-api.svg)](https://furuyan1234.github.io/furu-voice-lens/VoiceLens-API.pdf)
 [![Skill ZIP / スキルを入手](docs/img/skill.svg)](https://furuyan1234.github.io/furu-voice-lens/furu-voice-lens-skill.zip)
+
+[![Watch on YouTube / 全機能ガイドを再生（3:57）](docs/img/youtube-guide.svg)](https://www.youtube.com/watch?v=Z3VLGdm0nF0)
 
 ![Two microphones, two waveforms / ふたつのマイクと波形](docs/img/cover.png)
 
