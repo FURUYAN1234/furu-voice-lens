@@ -1,4 +1,4 @@
-"""Create the web demo with optional Astra analysis from the Windows build (Python 3.10+)."""
+"""Create the web demo with required Astra analysis from the Windows build (Python 3.10+)."""
 from pathlib import Path
 import hashlib,json,re
 p=Path(__file__).parent
@@ -40,39 +40,56 @@ def sub(old,new):
  if text.count(old)!=1:raise ValueError(old)
  text=text.replace(old,new)
 sub('id="mcpGuide"','id="mcpGuide" hidden style="display:none"')
-sub('id="useAstra" type="checkbox" checked','id="useAstra" type="checkbox" autocomplete="off"')
+sub('<label class="sendChoice"><input id="useAstra" type="checkbox" checked> Astraで発話も分析する</label>','<span class="sendChoice">GPT-6.3 Astra 必須</span>')
+sub('#reset,#useAstra,#stress','#reset,#stress')
+sub("btn.innerHTML=busy?", """if(!busy&&!api.connected){btn.innerHTML=icon('key')+'API設定を開く';return}
+ btn.innerHTML=busy?""")
+sub("$('#apiMask').hidden=!api.connected","$('#apiMask').hidden=!api.connected;controls()")
+sub("slots.every(Boolean)?'解析できます'", "slots.every(Boolean)?(api.connected?'解析できます':'API設定でAstraに接続してください')")
 sub('キーはこのPCの起動プロセス内だけで保持し、終了時に消去します。','キーはこのタブのメモリだけで保持し、OpenAIへの認証に使います。再読み込み・接続解除で消去します。')
 sub("function settings(){",'''function settings(){
  if(!isSecureContext||window.top!==window.self){show('API設定はHTTPSでこのページを直接開いてご利用ください。');return}
 ''')
-sub('<h3>OpenAI　/　GPT-6.3 Astra</h3>',"""<h3>OpenAI　/　GPT-6.3 Astra</h3><p>ご自身のAPIキーを使います。チャットのモデル選択とは別です。接続確認では音声を送りません。</p><p class="cost">Astraをオンにして「解析を開始」を押すと、音声2本がOpenAIへ直接送信され、API利用料がかかります。</p>""")
-sub(" if(change)change.onclick=()=>{"," if(!registered)btn.textContent='接続を確認してAstraをオンにする'\n if(change)change.onclick=()=>{")
+sub('<h3>OpenAI　/　GPT-6.3 Astra</h3>',"""<h3>OpenAI　/　GPT-6.3 Astra</h3><p>ご自身のAPIキーを使います。チャットのモデル選択とは別です。接続確認では音声を送りません。</p><p class="cost">「解析を開始」を押すと、音声2本がOpenAIへ直接送信され、API利用料がかかります。</p>""")
+sub(" if(change)change.onclick=()=>{"," if(!registered)btn.textContent='Astraに接続する'\n if(change)change.onclick=()=>{")
 sub("  const key=field?.value.trim()||''","  let key=field?.value.trim()||''")
 sub("   const data=await call('check',{key})","   const request=call('check',{key});key='';const data=await request")
 sub("registered&&key?", "registered?")
-sub('   applyApi(data)\n   if(dlg.open',"""   applyApi(data)
-   if(!registered){$('#useAstra').checked=true;$('#useAstra').onchange()}
-   if(dlg.open""")
 sub('<h1>声紋照合</h1>','<h1>声紋照合 <small>Webデモ</small></h1>')
-sub('2つの音声から、話している人が同じかどうかを推定します。','「サンプルで試す」か、A・Bに音声を入れて「解析を開始」を押してください。')
-sub('<div class="title">','''<div class="webInfo"><span><b>声紋照合はAPIキー不要</b>　音質・発話も分析する場合は、ご自身のOpenAI APIキーでAstraに接続できます。</span><a href="https://github.com/FURUYAN1234/furu-voice-lens/releases/download/v1.0.0/VoiceLens-Windows.zip" rel="noreferrer">Windows版 ZIP ↓</a></div><div class="title">''')
-sub('</style>',"""h1 small{font-size:.46em;font-weight:500;color:var(--a)}.webInfo{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;color:#bccddd;font-size:13px;line-height:1.7}.webInfo b{color:var(--a)}.webInfo a{white-space:nowrap;text-underline-offset:4px}#dialog .cost,.external #sendInfo{color:#ffca8c}#dialog #connection{font-size:13px}#dialog{max-height:90dvh;overflow:auto}#dialog #check{white-space:normal;height:auto;min-height:44px}#sendInfo{max-width:680px}</style>""")
-sub("$('#useAstra').onchange=()=>{","""$('#useAstra').onchange=()=>{
- document.body.classList.toggle('external',$('#useAstra').checked&&!!api.connected)
- if($('#useAstra').checked&&!api.connected){
-  $('#useAstra').checked=false
-  if(!dlg.open&&!checking&&!document.hidden)settings()
- }""")
-sub("$('#run').onclick=run","""$('#useAstra').checked=false
-$('#useAstra').onchange()
-$('#run').onclick=run""")
-sub('このPC内で声紋を照合します。音声の外部送信はありません。','音声は端末内で照合します。初回は約110 MBのモデルなどを読み込みます。')
-# Verify all model downloads before initiating a billable request.
-a=text.index(' const readyWorker=await startEngine(token)')
-b=text.index('\n',a)
-start=text[a:b]
-text=text[:a]+text[b:]
-sub(" const report=localOnly?",start+"\n const report=localOnly?")
+sub('2つの音声から、話している人が同じかどうかを推定します。','Astraに接続し、サンプルまたは音声A・Bを用意して「解析を開始」を押します。')
+sub('<div class="title">','''<div class="webInfo"><span><b>Web版はAstraへの接続が必要です</b>　ご自身のOpenAI APIキーを「API設定」に入力してください。解析ごとに音声2本をOpenAIへ送信し、API利用料がかかります。</span><a href="https://github.com/FURUYAN1234/furu-voice-lens/releases/download/v1.0.0/VoiceLens-Windows.zip" rel="noreferrer">Windows版 ZIP ↓</a></div><div class="title">''')
+sub('</style>',"""h1 small{font-size:.46em;font-weight:500;color:var(--a)}.webInfo{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;color:#bccddd;font-size:13px;line-height:1.7}.webInfo b{color:var(--a)}.webInfo a{white-space:nowrap;text-underline-offset:4px}#dialog .cost,#sendInfo{color:#ffca8c}#dialog #connection{font-size:13px}#dialog{max-height:90dvh;overflow:auto}#dialog #check{white-space:normal;height:auto;min-height:44px}#sendInfo{max-width:680px}</style>""")
+# The public client has no local-only mode. Never show or export a verdict on API failure.
+def section(start,end,replacement):
+ global text
+ a=text.index(start)
+ b=text.index(end,a)
+ text=text[:a]+replacement+text[b:]
+section("$('#useAstra').onchange", "$('#run').onclick=run", "")
+sub("async function run(){", """async function run(){
+ if(!busy&&(!api.connected||!api.enabled)){settings();return}""")
+section(" const localOnly=", " const readyWorker=", """ if(!api.connected||!api.enabled)throw Error('API設定でAstraに接続してください。')
+ stage('stepApi',true,false,'Astra')
+""")
+sub(" await localScan(0,token)", """ if(!api.connected||!api.enabled)throw Error('API設定でAstraに接続してください。')
+ const report=call('listen',{clips:slots.map(s=>toWav(s.x))},abort.signal).catch(e=>({error:e.message}))
+ report.then(r=>{if(job===token&&busy)stage('stepApi',false,!r.error,r.error?'未完了':'Astra')})
+ await localScan(0,token)""")
+section(" $('#report').hidden=localOnly;", " $('#verdict').textContent=title;", """ $('#report').hidden=false;$('#jump').hidden=false
+ $('#toReport').textContent='Astra 分析を見る ↓'
+""")
+section(" if(localOnly){", " }catch(e){\n if(job===token)", """ renderReport(result)
+ goTo('#results')
+ completed=true;progress=1;endFX(true);numbers()
+ status('COMPLETE','解析完了')
+""")
+sub(" const [title,detail]=displayEvidence(tests);numbers()", """ status('ANALYZING','Astra 音質・発話分析中');progress=.94
+ const result=await report
+ if(token!==job)return
+ if(!result||result.error||!api.connected)throw Error(result?.error||'Astraの接続を確認してください。')
+ const [title,detail]=displayEvidence(tests);numbers()""")
+sub("if(job===token){abort.abort();worker?.terminate();worker=null;clearFX();", "if(job===token){abort.abort();worker?.terminate();worker=null;reset();clearFX();")
+assert all(s not in text for s in ('useAstra','localOnly','声紋照合はAPIキー不要','声紋照合のみ • Astra 未完了'))
 import base64
 scripts=re.findall(r'<script>(.*?)</script>',text,re.S)
 assert len(scripts)==2

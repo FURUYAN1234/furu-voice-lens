@@ -64,8 +64,6 @@ const call=(()=>{
   pending=null
   const field=$('#secret')
   if(field)field.value=''
-  $('#useAstra').checked=false
-  $('#useAstra').onchange?.()
   applyApi(info())
  }
  window.addEventListener('pagehide',clear)
@@ -89,7 +87,7 @@ const call=(()=>{
   if(path==='disconnect'){clear();return info()}
   if(!isSecureContext||window.top!==window.self)throw Error('API設定は安全な接続で、ページを直接開いてご利用ください。')
   if(pending)throw Error('処理中です。')
-  if(path!=='check'&&!(path==='listen'&&connected&&$('#useAstra').checked))throw Error('Astraの設定を確認してください。')
+  if(path!=='check'&&!(path==='listen'&&connected))throw Error('Astraの設定を確認してください。')
   if(signal?.aborted)throw Error('解析を中止しました。')
   if(!service)start()
   const id=++sequence

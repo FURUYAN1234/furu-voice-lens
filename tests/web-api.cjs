@@ -21,6 +21,7 @@ try{
    return r.fulfill({status:http,json:{id:'gpt-6.3-astra'}})
   }
   assert.equal(path,'/v1/responses')
+  if(http===503)return r.fulfill({status:503,json:{error:{message:check}}})
   const payload=req.postDataJSON()
   assert(!JSON.stringify(payload).includes(check))
   assert.equal(payload.model,'gpt-6.3-astra');assert.equal(payload.store,false)
@@ -32,7 +33,7 @@ try{
  await p.waitForSelector('#demo')
  for(const width of [1440,375,320]){
   await p.setViewportSize({width,height:930});await p.waitForTimeout(330)
-  assert(await p.isChecked('#stress'));assert(!await p.isChecked('#useAstra'));assert(await p.isEnabled('#useAstra'))
+  assert(await p.isChecked('#stress'));assert.equal(await p.locator('#useAstra').count(),0);assert.match(await p.innerText('#run'),/API設定/)
   assert(!await p.isVisible('#mcpGuide'));assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
   await p.screenshot({path:'home'+width+'.png'})
   await p.click('#api');await p.waitForSelector('#secret')
@@ -41,7 +42,10 @@ try{
  }
  assert.equal(calls.length,0)
  await p.setViewportSize({width:1440,height:930})
- await p.check('#useAstra',{timeout:1500}).catch(()=>{})
+ await p.click('#demo');await p.click('#same');await p.waitForSelector('#name1')
+ await p.click('#run')
+ assert.equal(calls.length,0);assert(!await p.isVisible('#results'))
+ assert.match(await p.innerText('#sendInfo'),/OpenAI.*API利用料/)
  await p.waitForSelector('#secret')
  for(const code of [401,403,404,429,200]){
   http=code;await p.fill('#secret',check);await p.click('#check')
@@ -49,14 +53,21 @@ try{
   await p.waitForFunction(c=>document.querySelector('#response').textContent.includes(String(c)),code)
   assert.equal(await p.inputValue('#secret'),'')
  }
- assert(await p.isChecked('#useAstra'));assert(!await p.isVisible('#secret'))
+ assert.match(await p.innerText('#run'),/解析を開始/);assert(!await p.isVisible('#secret'))
  console.log('API controls OK',calls.length)
  if(!process.argv.includes('--controls')){
-  await p.click('#demo');await p.click('#same');await p.waitForSelector('#name1');await p.click('#run')
+  http=503
+  await p.click('#run')
+  await p.waitForFunction(()=>['COMPLETE','PARTIAL','ERROR'].includes(document.querySelector('#mode').textContent),null,{timeout:240000})
+  assert.equal(await p.innerText('#mode'),'ERROR')
+  assert(!await p.isVisible('#results'));assert(!await p.isVisible('#saveAtScore'))
+  assert(!await p.innerText('body').then(s=>s.includes(check)))
+  console.log('failed Astra response blocked verdict')
+  http=200;await p.click('#run')
   await p.waitForFunction(()=>['COMPLETE','PARTIAL','ERROR'].includes(document.querySelector('#mode').textContent),null,{timeout:240000})
   console.log(await p.innerText('#mode'),await p.innerText('#notice'),calls)
   assert.equal(await p.innerText('#mode'),'COMPLETE')
-  assert.equal(calls.filter(x=>x==='/v1/responses').length,1)
+  assert.equal(calls.filter(x=>x==='/v1/responses').length,2)
   assert.equal(await p.locator('.speechOptions input:checked').count(),2)
   assert.equal(await p.locator('#report .compare').count(),11)
   assert.equal(await p.locator('.exportPanel').count(),1)
@@ -65,10 +76,10 @@ try{
   assert(!bytes.includes(check));assert.equal(JSON.parse(bytes).trials.length,8)
  }
  await p.click('#api');await p.click('#forget');await p.waitForSelector('#secret')
- assert(!await p.isChecked('#useAstra'));assert(!await p.isVisible('#apiMask'))
+ assert.match(await p.innerText('#run'),/API設定/);assert(!await p.isVisible('#apiMask'))
  await p.fill('#secret',check);await p.click('#check');await p.waitForSelector('#apiMask')
  assert(!await p.evaluate(key=>[document.documentElement.innerHTML,JSON.stringify(localStorage),JSON.stringify(sessionStorage),document.cookie,window.name].some(v=>v.includes(key)),check))
  await p.reload({timeout:120000});await p.waitForSelector('#demo')
- assert(!await p.isVisible('#apiMask'));assert(!await p.isChecked('#useAstra'))
+ assert(!await p.isVisible('#apiMask'));assert.match(await p.innerText('#run'),/API設定/)
  assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);console.log('PASS')
 }finally{await b.close()}})().catch(e=>{console.error(e.message.slice(0,220),e.stack.split('\n').slice(-2));process.exitCode=1})

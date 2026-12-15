@@ -16,7 +16,7 @@
 
 ## Start with two sentences / まずは二つの台詞で試す
 
-Select **サンプルで試す** and **同じ声を比較**. A reads about morning light and B gives directions to a library. Play them in turn, then start the analysis. / 「サンプルで試す」から「同じ声を比較」を選びます。Aは朝の光、Bは図書館への道順を読み上げます。交互に再生してから「解析を開始」を押してください。
+In the web demo, first open **API設定** and connect to GPT-6.3 Astra with your OpenAI API key. Analysis sends both recordings to OpenAI and incurs charges. Select **サンプルで試す** and **同じ声を比較**. A reads about morning light and B gives directions to a library. Play them in turn, then start the analysis. / Web版は最初に「API設定」でご自身のOpenAI APIキーを入力し、「Astraに接続する」を押します。解析時に音声2本をOpenAIに送信し、API利用料がかかります。「サンプルで試す」から「同じ声を比較」を選びます。Aは朝の光、Bは図書館への道順を読み上げます。交互に再生してから「解析を開始」を押してください。
 
 ![Sample selection / サンプル選択](docs/img/samples.png)
 
@@ -33,13 +33,13 @@ These are two reproducible examples with synthesized voices. They do not measure
 
 | Route / 使い方 | Setup / 準備 | Processing / 処理 |
 |---|---|---|
-| Browser demo / Webデモ | Open the demo and allow roughly 110 MB for the first analysis. / 初回解析時にモデルなど約110 MBを取得します。 | Local by default. Optional paid Astra analysis. / キーなしで端末内照合。ご自身のキーで有料のAstra分析も選べます。 |
+| Browser demo / Webデモ | Open the demo and allow roughly 110 MB for the first analysis. / 初回解析時にモデルなど約110 MBを取得します。 | Astra is required. Your API key and paid API access are needed. / Astraへの接続が必須です。ご自身のOpenAI APIキーと利用可能な残高が必要です。 |
 | Windows ZIP / Windows版 | Extract the entire archive and open **start_app.bat**. / ZIPを丸ごと展開して **start_app.bat** を起動します。 | Local comparison plus optional paid speech analysis. / ローカル照合と、任意の有料APIによる発話分析。 |
 | AI assistant / AIアシスタント | Run **Setup-MCP.cmd** and connect from the application. / **Setup-MCP.cmd** を実行してアプリから接続します。 | Local by default. Each upload needs explicit opt-in. / 既定では端末内のみ。外部送信はその都度明示指定します。 |
 
 **On Windows, both the eight additional trials and Astra are initially checked. If the API is connected, pressing Analyze sends both recordings to OpenAI and incurs usage charges.** / **Windows版では精密検証とAstraが初期状態でオンです。API接続済みで「解析を開始」を押すと、2本の音声をOpenAIへ送信し、利用料が発生します。**
 
-For local comparison, clear the Astra checkbox before starting. Without credentials, only local results are available. / 音声を外部送信したくない場合は、解析前にAstraのチェックを外します。API未接続時はローカル照合のみ利用できます。
+On Windows, for local comparison, clear the Astra checkbox before starting. Without credentials, only local results are available. / Windows版で音声を外部送信したくない場合は、解析前にAstraのチェックを外します。API未接続時はローカル照合のみ利用できます。
 
 ### Windows setup and updates / Windowsでの導入と更新
 
@@ -104,9 +104,9 @@ Eight matching decisions mean that this test did not change the outcome. Even a 
 
 ## Astra and privacy / Astraとプライバシー
 
-**Web demo / Web版** — Open **API設定**, enter your own OpenAI API key and select **接続を確認してAstraをオンにする**. The check sends no audio. The app requests GPT-6.3 Astra independently of your ChatGPT selection. With Astra enabled, Analyze sends both recordings directly to OpenAI and uses your API balance. Disconnect or reload to clear the key from tab memory.
+**Web demo / Web版** — Open **API設定**, enter your own OpenAI API key and select **Astraに接続する**. The check sends no audio. The app requests GPT-6.3 Astra independently of your ChatGPT selection. Astra is required for every analysis. Analyze sends both recordings directly to OpenAI and uses your API balance. Disconnect or reload to clear the key from tab memory. If Astra fails, the web demo withholds the verdict and report. Check your usage before retrying.
 
-Web版は「API設定」でご自身のOpenAI APIキーを入力し、「接続を確認してAstraをオンにする」を押します。接続確認時に音声は送りません。ChatGPTの選択にかかわらずアプリがGPT-6.3 Astraを指定します。接続後にAstraを有効にして解析すると音声2本がOpenAIに直接送信され、API利用料がかかります。キーはタブのメモリだけで扱い、接続解除または再読み込みで消去します。
+Web版は「API設定」でご自身のOpenAI APIキーを入力し、「Astraに接続する」を押します。接続確認時に音声は送りません。ChatGPTの選択にかかわらずアプリがGPT-6.3 Astraを指定します。Web版では毎回Astraを使います。解析すると音声2本がOpenAIに直接送信され、API利用料がかかります。キーはタブのメモリだけで扱い、接続解除または再読み込みで消去します。Astra分析の失敗時には判定やレポートを表示しません。再試行前に利用履歴をご確認ください。
 
 <img src="docs/img/web-api.png" width="340" alt="Web API settings / Web版のAPI設定">
 
@@ -114,7 +114,7 @@ Web版は「API設定」でご自身のOpenAI APIキーを入力し、「接続�
 
 GPT-6.3 Astra reports 11 observations per recording, including short excerpts, articulation, timing, pitch movement, dynamics, timbre, breath, hesitation, speaking impression, environment and uncertainty. / GPT-6.3 Astraは発話の抜粋、発音、速さと間、抑揚、声量、音色、息継ぎ、言い直し、話し方の印象、収録環境、確かさの11項目を音声別に整理します。
 
-When enabled, the client sends both 16 kHz mono WAV clips in one API request. Additional trials stay local. Astra does not decide the speaker match. / 有効時は2本を16 kHzモノラルWAVにし、1回のAPIリクエストで送信します。追加試験の加工音声は送りません。話者照合は2つの専用モデルが担当します。
+For Astra analysis, the client sends both 16 kHz mono WAV clips in one API request. Additional trials stay local. Astra does not decide the speaker match. / Astra分析では2本を16 kHzモノラルWAVにし、1回のAPIリクエストで送信します。追加試験の加工音声は送りません。話者照合は2つの専用モデルが担当します。
 
 ![Side-by-side speech analysis / 発話分析を左右で比較](docs/img/astra-panel.png)
 
