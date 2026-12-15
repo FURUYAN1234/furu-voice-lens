@@ -9,7 +9,7 @@
 [![Windows ZIP / アプリを入手](docs/img/app.svg)](https://github.com/FURUYAN1234/furu-voice-lens/releases/download/v1.0.0/VoiceLens-Windows.zip)
 [![Live demo / Webデモで試す](docs/img/demo.svg)](https://furuyan1234.github.io/furu-voice-lens/)
 [![User guide PDF / アプリ操作マニュアル](docs/img/guide.svg)](https://furuyan1234.github.io/furu-voice-lens/VoiceLens-Guide.pdf)
-[![API setup PDF / API設定マニュアル](docs/img/api.svg)](https://furuyan1234.github.io/furu-voice-lens/VoiceLens-API.pdf)
+[![API setup PDF / API設定マニュアル](docs/img/api.svg)](https://furuyan1234.github.io/furu-voice-lens/VoiceLens-Web-API.pdf)
 [![Skill ZIP / スキルを入手](docs/img/skill.svg)](https://furuyan1234.github.io/furu-voice-lens/furu-voice-lens-skill.zip)
 
 ![Two microphones, two waveforms / ふたつのマイクと波形](docs/img/cover.png)
@@ -33,7 +33,7 @@ These are two reproducible examples with synthesized voices. They do not measure
 
 | Route / 使い方 | Setup / 準備 | Processing / 処理 |
 |---|---|---|
-| Browser demo / Webデモ | Open the demo and allow roughly 110 MB for the first analysis. / 初回解析時にモデルなど約110 MBを取得します。 | Browser only. No API key or audio upload. / 端末内で照合。キー不要、音声の送信なし。 |
+| Browser demo / Webデモ | Open the demo and allow roughly 110 MB for the first analysis. / 初回解析時にモデルなど約110 MBを取得します。 | Local by default. Optional paid Astra analysis. / キーなしで端末内照合。ご自身のキーで有料のAstra分析も選べます。 |
 | Windows ZIP / Windows版 | Extract the entire archive and open **start_app.bat**. / ZIPを丸ごと展開して **start_app.bat** を起動します。 | Local comparison plus optional paid speech analysis. / ローカル照合と、任意の有料APIによる発話分析。 |
 | AI assistant / AIアシスタント | Run **Setup-MCP.cmd** and connect from the application. / **Setup-MCP.cmd** を実行してアプリから接続します。 | Local by default. Each upload needs explicit opt-in. / 既定では端末内のみ。外部送信はその都度明示指定します。 |
 
@@ -104,7 +104,13 @@ Eight matching decisions mean that this test did not change the outcome. Even a 
 
 ## Astra and privacy / Astraとプライバシー
 
-Use **API設定** to verify the connection. The dialog closes and **●●●** appears when registered. The local server keeps the key in memory until disconnection or shutdown. / 「API設定」で接続を確認します。登録すると窓が閉じ、**●●●** が表示されます。キーはサーバーのメモリに保持し、接続解除またはサーバー終了で消えます。再読み込みだけではサーバーは終了しません。
+**Web demo / Web版** — Open **API設定**, enter your own OpenAI API key and select **接続を確認してAstraをオンにする**. The check sends no audio. The app requests GPT-6.3 Astra independently of your ChatGPT selection. With Astra enabled, Analyze sends both recordings directly to OpenAI and uses your API balance. Disconnect or reload to clear the key from tab memory.
+
+Web版は「API設定」でご自身のOpenAI APIキーを入力し、「接続を確認してAstraをオンにする」を押します。接続確認時に音声は送りません。ChatGPTの選択にかかわらずアプリがGPT-6.3 Astraを指定します。接続後にAstraを有効にして解析すると音声2本がOpenAIに直接送信され、API利用料がかかります。キーはタブのメモリだけで扱い、接続解除または再読み込みで消去します。
+
+<img src="docs/img/web-api.png" width="340" alt="Web API settings / Web版のAPI設定">
+
+**Windows** — Use **API設定** to verify the connection. The dialog closes and **●●●** appears when registered. The local server keeps the key in memory until disconnection or shutdown. / 「API設定」で接続を確認します。登録すると窓が閉じ、**●●●** が表示されます。キーはサーバーのメモリに保持し、接続解除またはサーバー終了で消えます。再読み込みだけではサーバーは終了しません。
 
 GPT-6.3 Astra reports 11 observations per recording, including short excerpts, articulation, timing, pitch movement, dynamics, timbre, breath, hesitation, speaking impression, environment and uncertainty. / GPT-6.3 Astraは発話の抜粋、発音、速さと間、抑揚、声量、音色、息継ぎ、言い直し、話し方の印象、収録環境、確かさの11項目を音声別に整理します。
 
