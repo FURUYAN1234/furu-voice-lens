@@ -1,0 +1,8 @@
+Synthetic demonstration audio • 日本語の合成音声
+Original scripts / 台本 © FURU 2026. Synthesized with Open JTalk.
+f0.wav, f1.wav — tohoku-f01-neutral, © 2015 Intelligent Communication Network (Ito-Nose) Laboratory, Tohoku University.
+https://github.com/icn-lab/htsvoice-tohoku-f01 • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+m1.wav — nitech_jp_atr503_m001, Nagoya Institute of Technology / Tokyo Institute of Technology.
+https://open-jtalk.sourceforge.net/ • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+The samples contain new utterances, not the HTS voices themselves. No endorsement is implied.
+各モデルを用いて新規の台詞を合成しました。音声モデル本体は含まれません。各機関の推薦を意味しません。

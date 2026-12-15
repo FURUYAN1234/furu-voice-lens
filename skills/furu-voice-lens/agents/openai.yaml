@@ -1,0 +1,4 @@
+interface:
+  display_name: "FURU Voice Lens"
+  short_description: "音声2本の声の特徴を比較し、録音条件を踏まえて結果を読み解く"
+  default_prompt: "Use $furu-voice-lens to compare two audio clips and explain the result and its limitations."
