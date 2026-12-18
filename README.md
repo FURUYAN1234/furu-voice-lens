@@ -6,7 +6,7 @@
 > **AI estimates can be wrong. Similarity is not the probability that the recordings belong to the same person.**<br>
 > **AIによる推定で、誤判定の可能性があります。類似度は本人である確率ではありません。**
 
-[![Windows ZIP / アプリを入手](docs/img/app.svg)](https://github.com/FURUYAN1234/furu-voice-lens/releases/download/v1.0.0/VoiceLens-Windows.zip)
+[![Source ZIP / ソースZIPを取得](docs/img/app.svg)](https://github.com/FURUYAN1234/furu-voice-lens/archive/refs/heads/main.zip) · [GitHub repository / GitHubリポジトリ](https://github.com/FURUYAN1234/furu-voice-lens)
 [![Live demo / Webデモで試す](docs/img/demo.svg)](https://furuyan1234.github.io/furu-voice-lens/)
 [![Read on note / noteで読む](docs/img/note.svg)](https://note.com/happy_duck780/n/n500688eb2cb5)
 [![User guide PDF / アプリ操作マニュアル](docs/img/guide.svg)](https://furuyan1234.github.io/furu-voice-lens/VoiceLens-Guide.pdf)
@@ -38,7 +38,7 @@ These are two reproducible examples with synthesized voices. They do not measure
 | Route / 使い方 | Setup / 準備 | Processing / 処理 |
 |---|---|---|
 | Browser demo / Webデモ | Open the demo and allow roughly 110 MB for the first analysis. / 初回解析時にモデルなど約110 MBを取得します。 | Astra is required. Your API key and paid API access are needed. / Astraへの接続が必須です。ご自身のOpenAI APIキーと利用可能な残高が必要です。 |
-| Windows ZIP / Windows版 | Extract the entire archive and open **start_app.bat**. / ZIPを丸ごと展開して **start_app.bat** を起動します。 | Local comparison plus optional paid speech analysis. / ローカル照合と、任意の有料APIによる発話分析。 |
+| Windows / Windows版 | Extract the source ZIP, run `python -X utf8 release.py` and open **VoiceLens/start_app.bat**. / ソースZIPを展開し、`python -X utf8 release.py` で構築して **VoiceLens/start_app.bat** を開きます。 | Local comparison plus optional paid speech analysis. / ローカル照合と、任意の有料APIによる発話分析。 |
 | AI assistant / AIアシスタント | Run **Setup-MCP.cmd** and connect from the application. / **Setup-MCP.cmd** を実行してアプリから接続します。 | Local by default. Each upload needs explicit opt-in. / 既定では端末内のみ。外部送信はその都度明示指定します。 |
 
 **On Windows, both the eight additional trials and Astra are initially checked. If the API is connected, pressing Analyze sends both recordings to OpenAI and incurs usage charges.** / **Windows版では精密検証とAstraが初期状態でオンです。API接続済みで「解析を開始」を押すと、2本の音声をOpenAIへ送信し、利用料が発生します。**
@@ -48,9 +48,9 @@ On Windows, for local comparison, clear the Astra checkbox before starting. With
 ### Windows setup and updates / Windowsでの導入と更新
 
 1. Use Node.js 22 or newer and a recent Chrome. The launcher can install a verified, app-local copy of Node.js with your consent. / Node.js 22以上と新しいChromeを推奨します。Node.jsがない場合は起動時に確認が表示され、同意するとアプリ専用のものを導入します。
-2. Open **start_app.bat** once. It starts the local server and opens Voice Lens in your browser. **Setup.cmd** is an optional file check. / **start_app.bat** を1回開くと、ローカルサーバーが起動し、ブラウザーに声紋照合画面が表示されます。ファイル検査用の **Setup.cmd** は任意です。
+2. With Python 3.10 or newer, run `python -X utf8 release.py` in the folder extracted from the source ZIP. Open **VoiceLens/start_app.bat** to start the local server and open the browser. If you already have a packaged `VoiceLens-Windows.zip`, fully extract it and run its **start_app.bat**. **Setup.cmd** is an optional file check. / Python 3.10以上を用意し、ソースZIPを展開したフォルダーで `python -X utf8 release.py` を実行します。**VoiceLens/start_app.bat** を開くとローカルサーバーが起動し、ブラウザーに画面が表示されます。既に `VoiceLens-Windows.zip` をお持ちの場合は、全体を展開して同梱の **start_app.bat** を実行します。**Setup.cmd** によるファイル検査は任意です。
 3. Stop the server with Ctrl+C before updating. Place the new release contents directly under `update/` with `manifest.json` at the top. Run **Update.cmd** and review the prompts. / 更新前にCtrl+Cで終了します。新しい配布版の `manifest.json` が `update/` 直下に来るよう中身を展開します。**Update.cmd** を実行し、Node.jsとアプリの更新内容を確認します。
-4. The updater checks the local package and backs up the prior version. Obtain the new app ZIP yourself from the official release. / 更新処理は手元のファイルを検査し、旧版を退避します。新しいアプリのZIPは公式の配布先から取得してください。
+4. The updater checks the local package and backs up the prior version. To prepare an update, download the [current source ZIP / 最新ソースZIP](https://github.com/FURUYAN1234/furu-voice-lens/archive/refs/heads/main.zip) and run `python -X utf8 release.py` in a fresh extraction. Its `VoiceLens-Windows.zip` contains the files for step 3. / 更新処理は手元のファイルを検査し、旧版を退避します。更新用には最新のソースZIPを新しいフォルダーに展開し、`python -X utf8 release.py` を実行します。生成された `VoiceLens-Windows.zip` の中身を手順3で使います。
 
 ### Input and playback / 音声の入力と再生
 
